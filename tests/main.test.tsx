@@ -45,6 +45,16 @@ vi.mock('@heroui/react', () => ({
 }))
 
 // Mock locale files
+vi.mock('../locales/fr.json', () => ({
+  default: {
+    translation: {
+      common: {
+        loading: 'Chargement...',
+      },
+    },
+  },
+}))
+
 vi.mock('../locales/de.json', () => ({
   default: {
     translation: {
@@ -148,6 +158,13 @@ describe('main.tsx', () => {
               },
             },
           },
+          fr: {
+            translation: {
+              common: {
+                loading: 'Chargement...',
+              },
+            },
+          },
         },
         lng: 'en',
         fallbackLng: 'en',
@@ -181,6 +198,13 @@ describe('main.tsx', () => {
               },
             },
           },
+          fr: {
+            translation: {
+              common: {
+                loading: 'Chargement...',
+              },
+            },
+          },
         },
         lng: 'de',
         fallbackLng: 'en',
@@ -192,7 +216,7 @@ describe('main.tsx', () => {
 
     it('should return "en" for unsupported browser language', async () => {
       Object.defineProperty(global.navigator, 'language', {
-        value: 'fr-FR',
+        value: 'ja-JP',
         writable: true,
       })
 
@@ -310,6 +334,13 @@ describe('main.tsx', () => {
             translation: {
               common: {
                 loading: 'Laden...',
+              },
+            },
+          },
+          fr: {
+            translation: {
+              common: {
+                loading: 'Chargement...',
               },
             },
           },
