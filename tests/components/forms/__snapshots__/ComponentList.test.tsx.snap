@@ -34,10 +34,12 @@ exports[`ComponentList > should match snapshot 1`] = `
             >
               <button
                 class="text-neutral-foreground rounded-full"
+                data-disabled="false"
                 data-isdisabled="false"
                 data-isicononly="true"
                 data-isinvalid="false"
                 data-testid="hero-button"
+                data-tooltip="Delete Test Item"
                 data-variant="light"
               >
                 <span
@@ -85,10 +87,12 @@ exports[`ComponentList > should match snapshot 1`] = `
             >
               <button
                 class="text-neutral-foreground rounded-full"
+                data-disabled="false"
                 data-isdisabled="false"
                 data-isicononly="true"
                 data-isinvalid="false"
                 data-testid="hero-button"
+                data-tooltip="Delete Test Item"
                 data-variant="light"
               >
                 <span
