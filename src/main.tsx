@@ -7,10 +7,12 @@ import { initReactI18next } from 'react-i18next'
 import App from './App'
 import deLocales from '../locales/de.json'
 import enLocales from '../locales/en.json'
+import frLocales from '../locales/fr.json'
 
 const i18nResources = {
   en: enLocales,
   de: deLocales,
+  fr: frLocales,
 }
 
 function getBrowserLanguage(): string {
