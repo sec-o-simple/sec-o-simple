@@ -111,7 +111,8 @@
         "language": "Langue",
         "languages": {
           "de": "Allemand",
-          "en": "Anglais"
+          "en": "Anglais",
+          "fr": "Français"
         },
         "originalLanguage": "Langue originale",
         "status": {
