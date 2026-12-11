@@ -150,7 +150,7 @@
       },
       "acknowledgments": {
         "title": "Remerciements",
-        "fromPublisher": "remercie les parties suivantes pour leurs efforts",
+        "fromPublisher": "remercie les parties suivantes pour leur contribution",
         "acknowledgment": "Remerciement",
         "acknowledgments": "Remerciements",
         "summary": "Résumé",
@@ -224,9 +224,9 @@
         "applyAllKnownAffectedProducts": "Appliquer à tous les produits connus comme affectés",
         "productsDescription": "Sélectionnez les produits affectés ou ceux actuellement en cours d'investigation"
       },
-      "remediations": "Solutions",
+      "remediations": "Mesures correctives",
       "remediation": {
-        "title": "Solution",
+        "title": "Mesure corrective",
         "category": "Catégorie",
         "categories": {
           "mitigation": "Atténuation",
@@ -243,7 +243,7 @@
         "productsDescription": "Sélectionnez les produits affectés",
         "restartRequired": "Redémarrage requis"
       },
-      "flags": "Drapeaux",
+      "flags": "Indicateurs",
       "matrix": {
         "title": "Sélection de produits",
         "description": "Définissez le statut de la vulnérabilité par version de produit.",
@@ -259,10 +259,10 @@
         "applyColumnShort": "Col."
       },
       "flag": {
-        "title": "Drapeau",
+        "title": "Indicateur",
         "component_not_present": "Composant non présent",
         "inline_mitigations_already_exist": "Des atténuations en ligne existent déjà",
-        "vulnerable_code_cannot_be_controlled_by_adversary": "Le code vulnérable ni peut pas être contrôlé par l'adversaire",
+        "vulnerable_code_cannot_be_controlled_by_adversary": "Le code vulnérable ne peut pas être contrôlé par l'adversaire",
         "vulnerable_code_not_in_execute_path": "Le code vulnérable n'est pas dans le chemin d'exécution",
         "vulnerable_code_not_present": "Le code vulnérable n'est pas présent"
       },
@@ -302,7 +302,7 @@
       "category": "Origine",
       "categories": {
         "external": "Externe",
-        "self": "Interne (soi-même)"
+        "self": "Ce document"
       }
     },
     "untitled": {

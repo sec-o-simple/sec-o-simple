@@ -49,7 +49,7 @@ vi.mock('../locales/fr.json', () => ({
   default: {
     translation: {
       common: {
-        loading: 'Le charge...',
+        loading: 'Chargement...',
       },
     },
   },
@@ -161,7 +161,7 @@ describe('main.tsx', () => {
           fr: {
             translation: {
               common: {
-                loading: 'Le charge...',
+                loading: 'Chargement...',
               },
             },
           },
@@ -201,7 +201,7 @@ describe('main.tsx', () => {
           fr: {
             translation: {
               common: {
-                loading: 'Le charge...',
+                loading: 'Chargement...',
               },
             },
           },
@@ -340,7 +340,7 @@ describe('main.tsx', () => {
           fr: {
             translation: {
               common: {
-                loading: 'Le charge...',
+                loading: 'Chargement...',
               },
             },
           },
