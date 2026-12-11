@@ -62,6 +62,7 @@ describe('Create a new software advisory & export it', () => {
       .find('input')
       .click()
       .type('https://testreference.com')
+    cy.wait(500)
 
     // Fill acknowledgements
     cy.contains('Acknowledgements').click()
