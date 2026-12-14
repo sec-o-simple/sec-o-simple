@@ -70,7 +70,7 @@
     "@vitejs/plugin-react-swc": "4.0.1",
     "@vitest/coverage-v8": "^4.1.8",
     "autoprefixer": "10.4.21",
-    "cypress": "^15.17.0",
+    "cypress": "^16.3.0",
     "eslint": "9.34.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-import": "2.32.0",
