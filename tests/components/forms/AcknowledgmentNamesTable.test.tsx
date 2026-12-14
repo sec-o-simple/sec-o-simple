@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AcknowledgmentNamesTable from '../../../src/components/forms/AcknowledgmentNamesTable'
@@ -133,17 +133,16 @@ vi.mock('@fortawesome/free-solid-svg-icons', () => ({
   faAdd: { iconName: 'add' },
   faTrash: { iconName: 'trash' },
 }))
+const mockUseListState = vi.hoisted(() => ({
+  data: [] as TAcknowledgmentName[],
+  setData: vi.fn(),
+  addDataEntry: vi.fn(),
+  updateDataEntry: vi.fn(),
+  removeDataEntry: vi.fn(),
+  getId: vi.fn((entry: any) => entry.id),
+}))
 
 describe('AcknowledgmentNamesTable', () => {
-  const mockUseListState = vi.hoisted(() => ({
-    data: [] as TAcknowledgmentName[],
-    setData: vi.fn(),
-    addDataEntry: vi.fn(),
-    updateDataEntry: vi.fn(),
-    removeDataEntry: vi.fn(),
-    getId: vi.fn((entry: any) => entry.id),
-  }))
-
   beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(useListState).mockReturnValue(mockUseListState)

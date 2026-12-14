@@ -21,14 +21,11 @@ vi.mock('../../src/utils/useRelationships', () => ({
     deleteRelationship: mockDeleteRelationship,
   }),
 }))
+vi.unmock('@/utils/useProductTreeBranch')
 
 describe('useProductTreeBranch - minimal test', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-
-    // The global setup.ts mocks useProductTreeBranch but provides different structure
-    // We need to unmock it to access the real function
-    vi.unmock('@/utils/useProductTreeBranch')
 
     // Minimal mock setup
     mockUseDocumentStore.mockImplementation((selector) => {
