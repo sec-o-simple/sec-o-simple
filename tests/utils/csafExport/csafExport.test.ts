@@ -7,6 +7,9 @@ import type { TDocumentStore } from '../../../src/utils/useDocumentStore'
 
 // Mock the current date to ensure consistent snapshots
 vi.setSystemTime(new Date('2023-07-31T12:00:00.000Z'))
+
+// The global setup.ts mocks the csafExport module but doesn't include createCSAFDocument
+// We need to unmock it to access the real function
 vi.unmock('@/utils/csafExport/csafExport')
 
 describe('csafExport', () => {

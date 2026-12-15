@@ -70,6 +70,9 @@ const createMockRelationship = (id: string) => ({
   productId2: 'product-2',
   product2VersionIds: ['version-2'],
 })
+
+// The global setup.ts mocks useProductTreeBranch but provides different structure
+// We need to unmock it to access the real function
 vi.unmock('@/utils/useProductTreeBranch')
 
 describe('useProductTreeBranch', () => {
