@@ -29,7 +29,7 @@
       "html": "Vista previa",
       "raw": "HTML",
       "for_products": "Para productos",
-      "for_tlp_version_see": "Para la versión TLP ver"
+      "for_tlp_version_see": "Para la versión TLP, véase"
     },
     "newDocument": "Nuevo documento",
     "confirm.newDocument.title": "Crear nuevo documento",
@@ -94,14 +94,14 @@
     "document": {
       "engine": "Motor",
       "buildDate": "Fecha de compilación",
-      "initialReleaseDate": "Fecha de lanzamiento inicial",
-      "currentReleaseDate": "Fecha de lanzamiento actual",
+      "initialReleaseDate": "Fecha de publicación inicial",
+      "currentReleaseDate": "Fecha de publicación actual",
       "general": {
         "title": "Título del documento",
         "id": "ID del documento",
         "state": "Estado del documento",
         "tlp": {
-          "title": "Protocolo de semáforo (TLP)",
+          "title": "Traffic Light Protocol (TLP)",
           "label": "Nivel TLP",
           "label.placeholder": "Seleccionar etiqueta TLP",
           "url": "URL de TLP",
@@ -111,13 +111,15 @@
         "language": "Idioma",
         "languages": {
           "de": "Alemán",
-          "en": "Inglés"
+          "en": "Inglés",
+          "es": "Español",
+          "fr": "Francés"
         },
         "originalLanguage": "Idioma original",
         "status": {
           "draft": "Borrador",
           "final": "Final",
-          "interim": "Interino"
+          "interim": "Provisional"
         },
         "revisionHistory": {
           "initialRevision": "Revisión inicial",
@@ -149,7 +151,7 @@
       },
       "acknowledgments": {
         "title": "Agradecimientos",
-        "fromPublisher": "agradece a las siguientes partes por sus esfuerzos",
+        "fromPublisher": "agradece a las siguientes partes su colaboración",
         "acknowledgment": "Agradecimiento",
         "acknowledgments": "Agradecimientos",
         "summary": "Resumen",
@@ -183,7 +185,7 @@
         "dataAddedWarning": "Advertencia de datos añadidos",
         "dataAddedWarningDescription": "Se han añadido {{count}} nuevos {{type}} a los datos existentes",
         "discoveryDate": "Fecha de descubrimiento",
-        "releaseDate": "Fecha de lanzamiento"
+        "releaseDate": "Fecha de publicación"
       },
       "notes": "Notas",
       "references": "Referencias",
@@ -203,7 +205,7 @@
           "known_affected": "Afectado conocido",
           "known_not_affected": "No afectado conocido",
           "last_affected": "Último afectado",
-          "first_fixed": "Primero corregido",
+          "first_fixed": "Primer corregido",
           "fixed": "Corregido",
           "recommended": "Versión recomendada",
           "under_investigation": "Bajo investigación"
@@ -223,9 +225,9 @@
         "applyAllKnownAffectedProducts": "Aplicar a todos los productos afectados conocidos",
         "productsDescription": "Seleccione los productos afectados o los que están actualmente bajo investigación"
       },
-      "remediations": "Soluciones",
+      "remediations": "Medidas correctivas",
       "remediation": {
-        "title": "Solución",
+        "title": "Medida correctiva",
         "category": "Categoría",
         "categories": {
           "mitigation": "Mitigación",
@@ -249,7 +251,7 @@
         "empty": "Añada al menos una versión de producto y una vulnerabilidad para utilizar la matriz.",
         "productVersion": "Producto",
         "vulnerabilityFallback": "Vulnerabilidad {{index}}",
-        "required": "Requerido",
+        "required": "Obligatorio",
         "notSet": "No establecido",
         "applyFirst": "Aplicar primero",
         "applyRow": "Aplicar a la fila",
@@ -346,12 +348,12 @@
         "title": "Añadir desde la base de datos",
         "description": "Elija uno o más productos de su base de datos de productos existente para añadirlos a su documento.",
         "database": "base de datos",
-        "warning": "Los cambios realizados en los productos añadidos no se guardarán. Para modificar, añadir o eliminar productos, por favor visite",
+        "warning": "Los cambios realizados en los productos añadidos no se guardarán. Para modificar, añadir o eliminar productos, consulte",
         "noVendors": "No se encontraron proveedores en la base de datos. Por favor, añada proveedores y productos a la base de datos antes de utilizar esta función.",
         "searchPlaceholder": "Buscar proveedores y productos",
-        "selectedAll": "seleccionados todos los productos",
-        "selected_one": "seleccionado 1 producto",
-        "selected_other": "seleccionados {{count}} productos",
+        "selectedAll": "todos los productos seleccionados",
+        "selected_one": "1 producto seleccionado",
+        "selected_other": "{{count}} productos seleccionados",
         "add_one": "Añadir 1 producto",
         "add_other": "Añadir {{count}} productos"
       },
