@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ValidationMessage } from '../../../src/utils/validation/useValidationStore'
 
+// The global setup.ts mocks usePathValidation directly, so we need to unmock it first
 vi.unmock('@/utils/validation/usePathValidation')
 
 describe('usePathValidation', () => {
@@ -12,8 +13,6 @@ describe('usePathValidation', () => {
     vi.resetModules()
 
     mockMessages = []
-
-    // The global setup.ts mocks usePathValidation directly, so we need to unmock it first
 
     // Mock the store that the real function will use
     vi.doMock('@/utils/validation/useValidationStore', () => {
