@@ -55,6 +55,16 @@ vi.mock('../locales/fr.json', () => ({
   },
 }))
 
+vi.mock('../locales/es.json', () => ({
+  default: {
+    translation: {
+      common: {
+        loading: 'Cargando...',
+      },
+    },
+  },
+}))
+
 vi.mock('../locales/de.json', () => ({
   default: {
     translation: {
@@ -165,6 +175,13 @@ describe('main.tsx', () => {
               },
             },
           },
+          es: {
+            translation: {
+              common: {
+                loading: 'Cargando...',
+              },
+            },
+          },
         },
         lng: 'en',
         fallbackLng: 'en',
@@ -202,6 +219,13 @@ describe('main.tsx', () => {
             translation: {
               common: {
                 loading: 'Chargement...',
+              },
+            },
+          },
+          es: {
+            translation: {
+              common: {
+                loading: 'Cargando...',
               },
             },
           },
@@ -341,6 +365,13 @@ describe('main.tsx', () => {
             translation: {
               common: {
                 loading: 'Chargement...',
+              },
+            },
+          },
+          es: {
+            translation: {
+              common: {
+                loading: 'Cargando...',
               },
             },
           },
