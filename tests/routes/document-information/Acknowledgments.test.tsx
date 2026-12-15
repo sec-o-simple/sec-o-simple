@@ -267,80 +267,75 @@ import { useFieldValidation } from '../../../src/utils/validation/useFieldValida
 import { useListValidation } from '../../../src/utils/validation/useListValidation'
 import usePageVisit from '../../../src/utils/validation/usePageVisit'
 import useValidationStore from '../../../src/utils/validation/useValidationStore'
+const mockListState = vi.hoisted(() => ({
+  data: [] as TAcknowledgment[],
+  setData: vi.fn(),
+  addDataEntry: vi.fn(),
+  updateDataEntry: vi.fn(),
+  removeDataEntry: vi.fn(),
+  getId: vi.fn((entry: any) => entry.id),
+}))
 
-describe('Acknowledgments', () => {
-  const mockListState = vi.hoisted(() => ({
-    data: [] as TAcknowledgment[],
-    setData: vi.fn(),
-    addDataEntry: vi.fn(),
-    updateDataEntry: vi.fn(),
-    removeDataEntry: vi.fn(),
-    getId: vi.fn((entry: any) => entry.id),
-  }))
+const mockListValidation = vi.hoisted(() => ({
+  messages: [],
+  hasErrors: false,
+  hasWarnings: false,
+  hasInfos: false,
+  errorMessages: [] as Array<{ path: string; message: string }>,
+  warningMessages: [],
+  infoMessages: [],
+  isTouched: false,
+  markFieldAsTouched: vi.fn(),
+}))
 
-  const mockListValidation = vi.hoisted(() => ({
-    messages: [],
-    hasErrors: false,
-    hasWarnings: false,
-    hasInfos: false,
-    errorMessages: [] as Array<{ path: string; message: string }>,
-    warningMessages: [],
-    infoMessages: [],
-    isTouched: false,
-    markFieldAsTouched: vi.fn(),
-  }))
+const mockFieldValidation = vi.hoisted(() => ({
+  messages: [],
+  hasErrors: false,
+  hasWarnings: false,
+  hasInfos: false,
+  errorMessages: [],
+  warningMessages: [],
+  infoMessages: [],
+  isTouched: false,
+  markFieldAsTouched: vi.fn(),
+}))
 
-  const mockFieldValidation = vi.hoisted(() => ({
-    messages: [],
+const mockValidationStore = vi.hoisted(() => ({
+  messages: [] as Array<{ path: string; message: string; severity: string }>,
+}))
+
+vi.mocked(useListState).mockReturnValue(mockListState)
+vi.mocked(useDocumentStoreUpdater).mockImplementation(() => {})
+vi.mocked(useFieldValidation).mockReturnValue(mockFieldValidation)
+vi.mocked(useListValidation).mockReturnValue(mockListValidation)
+vi.mocked(usePageVisit).mockImplementation(() => true)
+vi.mocked(useValidationStore).mockImplementation((selector: any) => {
+  const store = {
+    messages: mockValidationStore.messages,
+    touchedFields: [],
+    visitedPages: [],
+    isValidating: false,
+    isValid: true,
     hasErrors: false,
     hasWarnings: false,
     hasInfos: false,
     errorMessages: [],
     warningMessages: [],
     infoMessages: [],
-    isTouched: false,
+    addMessage: vi.fn(),
+    removeMessage: vi.fn(),
+    clearMessages: vi.fn(),
     markFieldAsTouched: vi.fn(),
-  }))
+    markPageAsVisited: vi.fn(),
+  }
 
-  const mockValidationStore = vi.hoisted(() => ({
-    messages: [] as Array<{ path: string; message: string; severity: string }>,
-  }))
+  if (typeof selector === 'function') {
+    return selector(store)
+  }
+  return store
+})
 
-  beforeEach(() => {
-    vi.clearAllMocks()
-
-    vi.mocked(useListState).mockReturnValue(mockListState)
-    vi.mocked(useDocumentStoreUpdater).mockImplementation(() => {})
-    vi.mocked(useFieldValidation).mockReturnValue(mockFieldValidation)
-    vi.mocked(useListValidation).mockReturnValue(mockListValidation)
-    vi.mocked(usePageVisit).mockImplementation(() => true)
-    vi.mocked(useValidationStore).mockImplementation((selector: any) => {
-      const store = {
-        messages: mockValidationStore.messages,
-        touchedFields: [],
-        visitedPages: [],
-        isValidating: false,
-        isValid: true,
-        hasErrors: false,
-        hasWarnings: false,
-        hasInfos: false,
-        errorMessages: [],
-        warningMessages: [],
-        infoMessages: [],
-        addMessage: vi.fn(),
-        removeMessage: vi.fn(),
-        clearMessages: vi.fn(),
-        markFieldAsTouched: vi.fn(),
-        markPageAsVisited: vi.fn(),
-      }
-
-      if (typeof selector === 'function') {
-        return selector(store)
-      }
-      return store
-    })
-  })
-
+describe('Acknowledgments', () => {
   const createMockAcknowledgment = (
     id: string = 'test-id',
   ): TAcknowledgment => ({

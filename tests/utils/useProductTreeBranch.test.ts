@@ -71,6 +71,10 @@ const createMockRelationship = (id: string) => ({
   product2VersionIds: ['version-2'],
 })
 
+// The global setup.ts mocks useProductTreeBranch but provides different structure
+// We need to unmock it to access the real function
+vi.unmock('@/utils/useProductTreeBranch')
+
 describe('useProductTreeBranch', () => {
   let mockProducts: TProductTreeBranch[]
   let mockFamilies: {
@@ -81,10 +85,6 @@ describe('useProductTreeBranch', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-
-    // The global setup.ts mocks useProductTreeBranch but provides different structure
-    // We need to unmock it to access the real function
-    vi.unmock('@/utils/useProductTreeBranch')
 
     // Create test data structure
     const version1 = createMockVersion('version-1', 'Version 1.0')
