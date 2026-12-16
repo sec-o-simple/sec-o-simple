@@ -28,7 +28,7 @@ import {
 } from '@heroui/table'
 import { t } from 'i18next'
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 export default function EditDocument() {
@@ -40,20 +40,17 @@ export default function EditDocument() {
   const { isOpen, onOpenChange } = useDisclosure()
   const [hiddenFields, setHiddenFields] = useState<HiddenField[]>([])
   const [jsonObject, setJsonObject] = useState<JSONObject>()
-  const [errorMessage, setErrorMessage] = useState<string | undefined>()
 
-  useEffect(() => {
+  const errorMessage = useMemo(() => {
     if (jsonObject) {
       if (!isSOSDraft(jsonObject) && !isCSAFDocument(jsonObject)) {
-        setErrorMessage('Not a valid Sec-O-Simple or CSAF file')
-        return
+        return 'Not a valid Sec-O-Simple or CSAF file'
       }
       if (isCSAFDocument(jsonObject) && !isCSAFVersionSupported(jsonObject)) {
-        setErrorMessage('Unsupported CSAF version')
-        return
+        return 'Unsupported CSAF version'
       }
     }
-    setErrorMessage(undefined)
+    return undefined
   }, [jsonObject, isSOSDraft, isCSAFDocument, isCSAFVersionSupported])
 
   const importDocument = () => {

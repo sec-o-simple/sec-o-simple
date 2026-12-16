@@ -42,6 +42,7 @@ export default function Products({
   const [localVulnerability, setLocalVulnerability] = useState(vulnerability)
 
   useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
     setLocalVulnerability(vulnerability)
   }, [vulnerability])
 

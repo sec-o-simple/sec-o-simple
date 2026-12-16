@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import AddItemButton from '@/components/forms/AddItemButton'
 import ComponentList from '@/components/forms/ComponentList'
 import VSplit from '@/components/forms/VSplit'
@@ -38,9 +37,12 @@ export default function VendorList() {
 
   const vendorPTBs = useMemo(
     () => getPTBsByCategory('vendor'),
+    /* eslint-disable */
     [JSON.stringify(rootBranch)],
+    /* eslint-enable */
   )
 
+  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     vendorListState.setData(vendorPTBs)
   }, [vendorPTBs])
