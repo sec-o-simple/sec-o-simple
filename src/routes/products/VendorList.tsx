@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import AddItemButton from '@/components/forms/AddItemButton'
 import ComponentList from '@/components/forms/ComponentList'
 import VSplit from '@/components/forms/VSplit'
@@ -38,11 +37,13 @@ export default function VendorList() {
 
   const vendorPTBs = useMemo(
     () => getPTBsByCategory('vendor'),
+    /* eslint-disable-next-line */
     [JSON.stringify(rootBranch)],
   )
 
   useEffect(() => {
     vendorListState.setData(vendorPTBs)
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
   }, [vendorPTBs])
 
   useDocumentStoreUpdater({

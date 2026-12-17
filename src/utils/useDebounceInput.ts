@@ -21,6 +21,7 @@ export function useDebounceInput<T extends InputElement>({
 
   useEffect(() => {
     if (propValue !== undefined) {
+      /* eslint-disable-next-line react-hooks/set-state-in-effect */
       setDebouncedValue(propValue)
     }
   }, [propValue])

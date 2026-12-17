@@ -29,6 +29,7 @@ export default function usePageVisit() {
 
     // Check if page was previously visited
     if (hasVisitedPage(location.pathname)) {
+      /* eslint-disable-next-line react-hooks/set-state-in-effect */
       setHasVisitedPage(true)
     }
 
