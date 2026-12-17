@@ -37,14 +37,13 @@ export default function VendorList() {
 
   const vendorPTBs = useMemo(
     () => getPTBsByCategory('vendor'),
-    /* eslint-disable */
+    /* eslint-disable-next-line */
     [JSON.stringify(rootBranch)],
-    /* eslint-enable */
   )
 
-  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     vendorListState.setData(vendorPTBs)
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
   }, [vendorPTBs])
 
   useDocumentStoreUpdater({
